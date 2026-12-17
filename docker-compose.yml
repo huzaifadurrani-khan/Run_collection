@@ -1,0 +1,19 @@
+services:
+  api-checker:
+    build: .
+    ports:
+      # Published on this computer only. Keep the two port numbers equal: the app checks the Host header.
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
+    environment:
+      HOST: 0.0.0.0
+      PORT: ${PORT:-3000}
+      DATA_DIR: /data
+      PORTAL_SECRET_KEY: ${PORTAL_SECRET_KEY:-}
+      RUN_APP_DEADLINE_MS: ${RUN_APP_DEADLINE_MS:-120000}
+      KEEP_RUNS: ${KEEP_RUNS:-30}
+    volumes:
+      - api-checker-data:/data
+    restart: unless-stopped
+
+volumes:
+  api-checker-data:
